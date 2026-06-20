@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Campaign Mock-Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{
+    font-family:'Inter',sans-serif;
+    background:#EDEAE2;
+    padding:40px 20px;
+  }
+  .email-frame{
+    max-width:600px;
+    margin:0 auto;
+    background:#ffffff;
+    box-shadow:0 4px 30px rgba(0,0,0,0.08);
+  }
+
+  /* Header bar */
+  .email-topbar{
+    background:#0F1C2E;
+    padding:14px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .email-logo{
+    font-family:'Bebas Neue',sans-serif;
+    color:#fff;
+    font-size:1.2rem;
+    letter-spacing:0.06em;
+  }
+  .email-logo span{ color:#C8392B; }
+  .email-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.6rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.45);
+  }
+
+  /* Hero image */
+  .email-hero{
+    width:100%;
+    aspect-ratio:600/360;
+    background:
+      linear-gradient(135deg, rgba(15,28,46,0.85), rgba(15,28,46,0.35)),
+      repeating-linear-gradient(45deg, #2a3f56 0px, #2a3f56 2px, #24374b 2px, #24374b 40px);
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    padding:24px 28px;
+  }
+  .email-hero-badge{
+    background:#C8392B;
+    color:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.62rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:6px 12px;
+    display:inline-block;
+    margin-bottom:10px;
+  }
+  .email-hero h1{
+    font-family:'Bebas Neue',sans-serif;
+    color:#fff;
+    font-size:2.1rem;
+    letter-spacing:0.02em;
+    line-height:1.05;
+  }
+
+  .email-body{ padding:32px 28px; }
+
+  .email-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#C8392B;
+    margin-bottom:8px;
+  }
+  .email-headline{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.9rem;
+    letter-spacing:0.02em;
+    color:#1A1A1A;
+    margin-bottom:16px;
+    line-height:1.05;
+  }
+  .email-body p{
+    color:#4A4A4A;
+    font-size:0.92rem;
+    line-height:1.7;
+    margin-bottom:16px;
+  }
+
+  .email-cta{
+    display:block;
+    text-align:center;
+    background:transparent;
+    border:1.5px solid #C8392B;
+    color:#C8392B;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:13px;
+    text-decoration:none;
+    margin:20px 0 28px;
+  }
+
+  /* Summary table */
+  .email-summary{
+    background:#F7F6F2;
+    border:1px solid #E6E4DD;
+    padding:20px 22px;
+    margin-bottom:28px;
+  }
+  .email-summary-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.65rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#C8392B;
+    margin-bottom:14px;
+  }
+  .summary-row{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid #E6E4DD;
+    font-size:0.85rem;
+  }
+  .summary-row:last-child{ border-bottom:none; }
+  .summary-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:#8a8a8a;
+  }
+  .summary-value{ color:#1A1A1A; font-weight:600; }
+
+  /* highlights */
+  .email-highlights{ margin-bottom:28px; }
+  .email-highlights-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.65rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#C8392B;
+    margin-bottom:12px;
+  }
+  .highlight-item{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:7px 0;
+    font-size:0.88rem;
+    color:#3a3a3a;
+  }
+  .highlight-item::before{
+    content:'';
+    width:6px; height:6px;
+    background:#C8392B;
+    border-radius:50%;
+    margin-top:7px;
+    flex-shrink:0;
+  }
+
+  /* Contact card */
+  .email-contact{
+    border-top:1px solid #E6E4DD;
+    padding-top:26px;
+    display:flex;
+    gap:16px;
+    align-items:center;
+  }
+  .contact-avatar{
+    width:56px; height:56px;
+    border-radius:50%;
+    background:#0F1C2E;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.3rem;
+    flex-shrink:0;
+  }
+  .contact-info b{ display:block; font-size:0.92rem; color:#1A1A1A; }
+  .contact-info span{
+    display:block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    color:#8a8a8a;
+    margin-top:2px;
+  }
+
+  /* Footer */
+  .email-footer{
+    background:#0F1C2E;
+    padding:24px 28px;
+    text-align:center;
+  }
+  .email-footer p{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.62rem;
+    color:rgba(255,255,255,0.4);
+    letter-spacing:0.05em;
+    line-height:1.8;
+  }
+  .email-footer a{ color:rgba(255,255,255,0.6); }
+
+  /* Watermark for mockup clarity */
+  .mockup-label{
+    max-width:600px;
+    margin:0 auto 12px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#8a8a8a;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div class="mockup-label">Mock-Up · Email Campaign Design · Built in Constant Contact-Style Template</div>
+
+<div class="email-frame">
+
+  <div class="email-topbar">
+    <div class="email-logo">North<span>peak</span> Consulting</div>
+    <div class="email-tag">Client Update</div>
+  </div>
+
+  <div class="email-hero">
+    <div>
+      <span class="email-hero-badge">New Service Launch</span>
+      <h1>Fractional CFO Services Now Available</h1>
+    </div>
+  </div>
+
+  <div class="email-body">
+    <div class="email-eyebrow">For Growing Service Businesses</div>
+    <div class="email-headline">Get Senior Financial Strategy Without the Full-Time Hire</div>
+
+    <p>Northpeak Consulting is now offering Fractional CFO Services — giving growing service businesses access to senior-level financial strategy, forecasting, and reporting on a flexible, part-time basis.</p>
+    <p>Whether you're preparing for a raise, navigating cash flow challenges, or simply need clearer visibility into your numbers, our fractional CFOs plug directly into your team and start delivering value from week one.</p>
+
+    <a href="#" class="email-cta">Schedule a Free Consultation</a>
+
+    <div class="email-summary">
+      <div class="email-summary-title">Service Overview</div>
+      <div class="summary-row"><span class="summary-label">Starting At</span><span class="summary-value">$3,500/mo</span></div>
+      <div class="summary-row"><span class="summary-label">Commitment</span><span class="summary-value">Month-to-Month</span></div>
+      <div class="summary-row"><span class="summary-label">Onboarding</span><span class="summary-value">2 Weeks</span></div>
+      <div class="summary-row"><span class="summary-label">Ideal For</span><span class="summary-value">$1M–$15M Revenue</span></div>
+    </div>
+
+    <div class="email-highlights">
+      <div class="email-highlights-title">What's Included</div>
+      <div class="highlight-item">Monthly financial reporting and board-ready dashboards</div>
+      <div class="highlight-item">13-week cash flow forecasting and runway planning</div>
+      <div class="highlight-item">Fundraising support, including investor deck financials</div>
+      <div class="highlight-item">Direct Slack access to your dedicated CFO</div>
+    </div>
+
+    <div class="email-contact">
+      <div class="contact-avatar">JM</div>
+      <div class="contact-info">
+        <b>Jordan Mercer</b>
+        <span>Director of Client Strategy · (555) 412-8890</span>
+        <span>jordan@northpeakconsulting.com</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="email-footer">
+    <p>
+      Northpeak Consulting · 118 Harbor Row, Suite 400, Boston, MA 02110<br>
+      <a href="#">Unsubscribe</a> &nbsp;·&nbsp; <a href="#">View in browser</a>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>
